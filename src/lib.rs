@@ -496,6 +496,9 @@ pub struct VersionCheckRequest {
     pub device_id: Vec<u8>,
     #[serde(default)]
     pub typ: String,
+    // 客户端当前版本号，服务端据此判断是否有更新
+    #[serde(default)]
+    pub version: String,
 }
 
 #[derive(Debug, Default, Deserialize, Serialize)]
@@ -508,7 +511,7 @@ pub const VER_TYPE_RUSTDESK_CLIENT: &str = "rustdesk-client";
 pub const VER_TYPE_RUSTDESK_SERVER: &str = "rustdesk-server";
 
 pub fn version_check_request(typ: String) -> (VersionCheckRequest, String) {
-    const URL: &str = "https://api.rustdesk.com/version/latest";
+    const URL: &str = "https://securedesk.vlanl.com/up/securedesk/version/latest.php";
 
     use sysinfo::System;
     let system = System::new();
@@ -524,6 +527,7 @@ pub fn version_check_request(typ: String) -> (VersionCheckRequest, String) {
             arch,
             device_id,
             typ,
+            version: "".to_owned(),
         },
         URL.to_string(),
     )
